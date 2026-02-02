@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>For My KhadiZarr ❤️</title>
+  <title>For Khadija ❤️</title>
   
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
@@ -14,31 +14,33 @@
       width: 100%;
       margin: 0;
       padding: 0;
-      overflow: hidden; /* Strictly prevents scrolling */
+      overflow: hidden; /* Prevent scrolling */
       font-family: 'Montserrat', sans-serif;
       
-      /* --- WALLPAPER SETTINGS --- */
-      /* You can change the URL below to any image link you want */
+      /* Wallpaper */
       background: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
       background-size: cover;
+      
+      /* Mobile Fix: Remove the blue highlight when tapping */
+      -webkit-tap-highlight-color: transparent;
+      user-select: none; /* Prevent text selection */
     }
 
-    /* Red overlay to make it look "Radish & White" and make text readable */
     .overlay {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(255, 255, 255, 0.4); /* White tint */
+      background: rgba(255, 255, 255, 0.4);
       z-index: -1;
     }
 
-    /* Floating Hearts Background (Darker Red now) */
+    /* Floating Hearts */
     .bg-heart {
       position: absolute;
       top: -10%;
-      color: #d50000; /* Deep Red Hearts */
+      color: #d50000;
       opacity: 0.6;
       animation: fly 10s linear infinite;
       z-index: 0;
@@ -52,12 +54,12 @@
 
     /* Glass Card */
     .glass-card {
-      background: rgba(255, 255, 255, 0.85); /* More opaque white for contrast */
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       border-radius: 20px;
-      border: 2px solid #ffcdd2; /* Light red border */
-      padding: 40px;
+      border: 2px solid #ffcdd2;
+      padding: 30px; /* Slightly less padding for mobile */
       box-shadow: 0 8px 32px 0 rgba(183, 28, 28, 0.2);
       text-align: center;
       position: relative;
@@ -68,11 +70,16 @@
 
     h1 {
       font-family: 'Sacramento', cursive;
-      color: #b71c1c; /* Deep Radish Red */
-      font-size: 3.5rem;
-      margin-bottom: 30px;
+      color: #b71c1c;
+      font-size: 2.5rem; /* Smaller font for mobile safety */
+      margin-bottom: 20px;
       text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
       line-height: 1.2;
+    }
+
+    /* Adjust heading size for larger screens */
+    @media (min-width: 768px) {
+      h1 { font-size: 3.5rem; }
     }
 
     .btn-container {
@@ -81,44 +88,48 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 20px;
+      gap: 10px;
     }
 
     .btn-custom {
       border-radius: 50px;
-      padding: 12px 35px;
-      font-size: 1.2rem;
+      padding: 10px 25px; /* Slightly smaller padding */
+      font-size: 1rem;
       font-weight: bold;
       border: none;
       box-shadow: 0 4px 15px rgba(0,0,0,0.2);
       cursor: pointer;
-      white-space: nowrap; 
     }
 
-    /* YES Button - Deep Red */
     #yesBtn {
-      background-color: #d32f2f; /* Radish Red */
+      background-color: #d32f2f;
       color: white;
       z-index: 100;
       transition: transform 0.3s ease, background-color 0.3s ease;
       animation: pulse 2s infinite;
-      position: relative;
     }
     
     #yesBtn:hover {
       transform: scale(1.1);
-      background-color: #b71c1c; /* Darker Red on hover */
+      background-color: #b71c1c;
     }
 
-    /* NO Button */
+    /* NO Button - Mobile Fixes */
     #noBtn {
       background-color: white;
-      color: #d32f2f; /* Red text */
+      color: #d32f2f;
       border: 2px solid #d32f2f;
       position: absolute; 
-      right: 20px; 
+      right: 10px; 
       z-index: 9999;
-      transition: none; 
+      transition: none; /* Instant movement */
+      
+      /* CRITICAL MOBILE FIX: Allow text to wrap so button doesn't get too wide */
+      white-space: normal; 
+      max-width: 120px; /* Force it to stay small enough to move around */
+      font-size: 0.9rem; /* Slightly smaller text */
+      line-height: 1.1;
+      padding: 8px 15px;
     }
 
     @keyframes pulse {
@@ -135,7 +146,7 @@
 
     #success-container h2 {
       font-family: 'Sacramento', cursive;
-      font-size: 4rem;
+      font-size: 3rem;
       color: #b71c1c;
       margin-top: 20px;
     }
@@ -166,7 +177,7 @@
   <div style="display: flex; justify-content: center; align-items: center; height: 100vh; width: 100%;">
     
     <div class="glass-card" id="main-content">
-      <h1>Dear Khadija g,<br>Kya aapko Mujhse Nikaah Kabool Hai? 💍</h1>
+      <h1>Dear Khadija,<br>Kya aapko Mujhse Nikaah Kabul Hai? 💍</h1>
       
       <div class="btn-container">
         <button id="yesBtn" class="btn btn-custom">Qubool Hai! ❤️</button>
@@ -192,7 +203,7 @@
       function createHeart() {
         const heart = $('<div class="bg-heart">❤️</div>');
         var leftPos = Math.random() * 100;
-        var size = Math.random() * 20 + 10;
+        var size = Math.random() * 15 + 10;
         var duration = Math.random() * 5 + 5;
         heart.css({
           'left': leftPos + 'vw',
@@ -215,10 +226,10 @@
         "Button kharab hai!", "Galat jawaab!",
         "Don't be rude!", "Mere dil ka kya?",
         "Biryani khilaunga!", "Shopping karaunga!",
-        "Sach mein NO?", "Look at the other button!",
+        "Sach mein NO?", "Look other btn!",
         "Rehne do na!", "Too late to say No!",
         "I love you!", "Bhav mat khao!",
-        "Tera dhyan kidhar hai?", "Ye hero idhar hai!",
+        "Tera dhyan kidhar?", "Ye hero idhar!",
         "Pinky promise?", "Mat satao!",
         "Just click YES!", "Zid mat karo!"
       ];
@@ -226,34 +237,35 @@
       var hasMoved = false;
 
       function moveButton() {
-        // 1. Move button to BODY to escape the card's boundaries
         if (!hasMoved) {
           $('#noBtn').appendTo('body');
           hasMoved = true;
         }
 
-        // 2. Change Text
+        // Change Text
         var randomText = noTexts[Math.floor(Math.random() * noTexts.length)];
         $('#noBtn').text(randomText);
 
-        // 3. Recalculate dimensions
+        // Get Dimensions
         var btnWidth = $('#noBtn').outerWidth();
         var btnHeight = $('#noBtn').outerHeight();
         var windowWidth = $(window).width();
         var windowHeight = $(window).height();
 
-        // 4. Calculate safe boundaries
-        var maxLeft = windowWidth - btnWidth - 40;
-        var maxTop = windowHeight - btnHeight - 40;
+        // Calculate safe boundaries with padding
+        // IMPORTANT: We use a larger safety margin (20px) to prevent sticking to edges
+        var maxLeft = windowWidth - btnWidth - 20;
+        var maxTop = windowHeight - btnHeight - 20;
 
-        if (maxLeft < 0) maxLeft = 10;
-        if (maxTop < 0) maxTop = 10;
+        // Fallback for very small screens if button is wider than screen
+        if (maxLeft < 0) maxLeft = 0;
+        if (maxTop < 0) maxTop = 0;
 
-        // 5. Generate random coordinates
-        var newLeft = Math.random() * (maxLeft - 40) + 40;
-        var newTop = Math.random() * (maxTop - 40) + 40;
+        // Generate random coordinates
+        var newLeft = Math.random() * (maxLeft - 20) + 20;
+        var newTop = Math.random() * (maxTop - 20) + 20;
 
-        // 6. Apply Position
+        // Apply Position
         $('#noBtn').css({
           'position': 'fixed',
           'left': newLeft + 'px',
@@ -262,17 +274,22 @@
         });
       }
 
-      // Event listeners for Desktop (Mouse) and Mobile (Touch)
-      $('#noBtn').on('mouseenter touchstart click', function(e) {
-        e.preventDefault(); 
+      // --- MOBILE TOUCH EVENT HANDLING ---
+      // We use 'touchstart' which fires immediately when a finger touches the screen
+      $('#noBtn').on('mouseenter touchstart', function(e) {
+        e.preventDefault(); // Stop the touch from becoming a click
+        moveButton();
+      });
+
+      // Just in case a click gets through
+      $('#noBtn').click(function(e) {
+        e.preventDefault();
         moveButton();
       });
 
       // --- YES BUTTON ---
       $('#yesBtn').click(function() {
-        // If the No button is floating on the body, hide it
         $('#noBtn').remove(); 
-        
         $('#main-content').fadeOut(500, function() {
           $('#success-container').fadeIn(500);
           
@@ -284,7 +301,6 @@
             var timeLeft = animationEnd - Date.now();
             if (timeLeft <= 0) return clearInterval(interval);
             var particleCount = 50 * (timeLeft / duration);
-            // Red and White Confetti to match theme
             confetti(Object.assign({}, defaults, { 
                 particleCount, 
                 colors: ['#d32f2f', '#ffffff', '#ffcdd2'],
